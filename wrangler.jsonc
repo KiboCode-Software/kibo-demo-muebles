@@ -1,7 +1,9 @@
 {
-  // Aún sin publicar. El subdominio se añade cuando se decida.
+  // Cloudflare compila y publica solo cada cambio que llega a la rama main.
   "name": "kibo-demo-muebles",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "muebles.kibocode.lat", "custom_domain": true }],
+  "workers_dev": false,
   "preview_urls": false
 }
