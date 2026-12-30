@@ -1,0 +1,7 @@
+{
+  // Aún sin publicar. El subdominio se añade cuando se decida.
+  "name": "kibo-demo-muebles",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "preview_urls": false
+}

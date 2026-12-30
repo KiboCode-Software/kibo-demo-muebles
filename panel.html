@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablero del taller · Demostración de KiboCode</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1b1f3b">
+  <link rel="icon" href="/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/estilo.css">
+</head>
+<body class="panel">
+  <p class="aviso">Demostración de <a href="https://www.kibocode.lat">KiboCode</a>. En un proyecto real, este tablero pide usuario y contraseña.</p>
+  <header class="cabeza"><a class="marca" href="/">Garlopa y Nogal</a><nav aria-label="Principal"><a class="boton chico" href="/">Ver la tienda</a></nav></header>
+  <main>
+    <div class="panel-cabeza"><div><h1>Pedidos</h1><p>Así los ve el taller. Todo queda solo en tu navegador: puedes probar sin miedo.</p></div><button class="boton claro chico" type="button" id="reiniciar">Borrar las pruebas</button></div>
+    <p class="oculto" id="aviso" role="status"></p>
+    <div id="tablero"></div>
+    <section class="precios" aria-labelledby="t-precios">
+      <h2 id="t-precios">Muebles y precios</h2>
+      <p>El precio base es en pino y con la medida normal. Al cambiarlo, la tienda se actualiza sola.</p>
+      <ul id="lista-precios"></ul>
+    </section>
+  </main>
+  <script type="module" src="/src/panel.js"></script>
+</body>
+</html>

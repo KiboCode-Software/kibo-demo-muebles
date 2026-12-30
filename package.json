@@ -1,0 +1,17 @@
+{
+  "name": "kibo-demo-muebles",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
+    "@fontsource-variable/hepta-slab": "^6.0.2",
+    "vite": "^6.4.6"
+  }
+}

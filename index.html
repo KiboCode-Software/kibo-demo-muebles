@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garlopa y Nogal · Demostración de KiboCode</title>
+  <meta name="description" content="Demostración de KiboCode: una tienda de muebles a medida, con precio al instante y pedido en línea.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1b1f3b">
+  <link rel="icon" href="/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/estilo.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Ir al contenido</a>
+  <p class="aviso">Tienda ficticia, creada por <a href="https://www.kibocode.lat">KiboCode</a> como demostración. Los pedidos no son reales.</p>
+  <header class="cabeza">
+    <a class="marca" href="/">Garlopa y Nogal</a>
+    <nav aria-label="Principal"><a href="#muebles">Muebles</a><a href="#maderas">Maderas</a><a class="boton chico" href="#pedido">Tu pedido <span id="cuantos"></span></a></nav>
+  </header>
+  <main id="contenido">
+    <section class="armar" id="armar">
+      <div class="texto">
+        <h1>Muebles a la medida de tu pared.</h1>
+        <form id="medidor" novalidate>
+          <div><label for="pieza">Mueble</label><select id="pieza"></select></div>
+          <div id="reglas"></div>
+          <fieldset><legend>Madera</legend><div id="madera" class="maderas-chicas"></div></fieldset>
+          <div class="valor"><p><b id="precio" aria-live="polite"></b><span id="plazo"></span></p><button class="boton" type="submit">Agregar al pedido</button></div>
+          <p id="agregado" role="status"></p>
+        </form>
+      </div>
+      <div class="muestra" id="muestra" role="img"></div>
+    </section>
+
+    <section class="catalogo" id="muebles">
+      <h2>Lo que hacemos</h2>
+      <div id="lista"></div>
+    </section>
+
+    <section class="maderas" id="maderas">
+      <h2>Tres maderas</h2>
+      <ul id="lista-maderas"></ul>
+    </section>
+
+    <section class="pedido" id="pedido">
+      <h2>Tu pedido</h2>
+      <div id="vacio" class="vacio"><p>Todavía no has agregado nada.</p><a class="boton" href="#muebles">Ver los muebles</a></div>
+      <div id="lleno" hidden>
+        <ul id="carrito"></ul>
+        <form id="datos" novalidate>
+          <p class="total"><span>Total sin envío</span><b id="total" aria-live="polite"></b></p>
+          <p id="listo-en"></p>
+          <div><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" maxlength="60"></div>
+          <div><label for="lugar">Ciudad o barrio de entrega</label><input id="lugar" autocomplete="address-level2" maxlength="80"></div>
+          <div><label for="nota">Nota <small>(opcional)</small></label><input id="nota" maxlength="160"></div>
+          <button class="boton" type="submit">Enviar pedido</button>
+          <p class="error" id="error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <span class="agua kc" aria-hidden="true">KiboCode.</span>
+    <p class="marca">Garlopa y Nogal</p>
+    <p>Este taller no existe. Es una muestra de lo que podemos hacer para un negocio como el tuyo.</p>
+    <a class="al-panel" href="/panel.html">Ver el tablero del taller</a>
+    <a class="firma" href="https://www.kibocode.lat">
+      <img src="/src/kibocode-mark.svg" alt="" width="44" height="44">
+      <span><small>Un proyecto de</small> <span class="kc">KiboCode<i>.</i></span></span>
+    </a>
+  </footer>
+
+  <dialog id="listo" aria-labelledby="listo-titulo">
+    <h2 id="listo-titulo">Pedido enviado</h2>
+    <p>En una web real, este mensaje llegaría al WhatsApp del taller:</p>
+    <pre id="mensaje" tabindex="0"></pre>
+    <div class="acciones"><a class="boton" href="/panel.html">Ver cómo lo recibe el taller</a><button class="boton claro" type="button" id="cerrar">Cerrar</button></div>
+  </dialog>
+  <script type="module" src="/src/principal.js"></script>
+</body>
+</html>
