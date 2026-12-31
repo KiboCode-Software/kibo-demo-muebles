@@ -1,18 +1,18 @@
-@import '@fontsource-variable/gabarito/wght.css';
+@import '@fontsource-variable/rokkitt/wght.css';
 @import '@fontsource-variable/hanken-grotesk/wght.css';
 /* Archivo (licencia OFL), recortada a las letras del logotipo de KiboCode. */
 @font-face { font-family: 'Archivo Kibo'; src: url('./archivo-kibocode.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root {
-  --tinta: #10312f; --petroleo: #0f3d3e; --suave: #49605e; --gris: #edf1ef; --linea: #c5d0cc; --rojo: #b3261e; --cinta: #ffd02b;
-  --titulo: 'Gabarito Variable', system-ui, sans-serif; --lado: clamp(20px, 4.5vw, 72px);
+  --tinta: #2b1a10; --suave: #6a5341; --gris: #efe3cd; --papel: #fffdf7; --linea: #d3bf9f; --rojo: #b3261e; --cinta: #ffd02b;
+  --titulo: 'Rokkitt Variable', Rockwell, Georgia, serif; --lado: clamp(20px, 4.5vw, 72px);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 68px; }
 body { margin: 0; background: var(--gris); color: var(--tinta); font: 400 17px/1.5 'Hanken Grotesk Variable', system-ui, sans-serif; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
-h1, h2, h3, .marca { font-family: var(--titulo); font-weight: 600; line-height: 1.1; text-wrap: balance; }
-h2 { font-size: clamp(30px, 3.4vw, 46px); letter-spacing: -.015em; }
-h3 { font-size: 21px; line-height: 1.25; }
+h1, h2, h3, .marca { font-family: var(--titulo); font-weight: 700; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: clamp(36px, 4vw, 56px); letter-spacing: -.015em; }
+h3 { font-size: 25px; line-height: 1.25; }
 ul { list-style: none; }
 a { color: inherit; }
 [hidden] { display: none !important; }
@@ -29,16 +29,16 @@ a { color: inherit; }
 
 .aviso { background: var(--tinta); color: #fff; text-align: center; padding: 8px var(--lado); font-size: 15px; line-height: 1.35; }
 .cabeza { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--lado); background: var(--gris); }
-.marca { font-size: 25px; letter-spacing: -.01em; text-decoration: none; }
+.marca { font-size: 31px; letter-spacing: -.01em; text-decoration: none; }
 .cabeza nav { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 30px); }
 .cabeza nav a:not(.boton) { text-decoration: none; font-weight: 500; padding: 10px 0; }
 .cabeza nav a:not(.boton):hover { text-decoration: underline; text-underline-offset: 5px; }
 
 /* El cuarto a escala y, al lado, los controles */
-.armar { display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(400px, 32vw); background: var(--petroleo); color: #fff; }
+.armar { display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(400px, 32vw); background: var(--tinta); color: #fff; }
 .frase { padding: clamp(22px, 2.6vw, 40px) 32px 0 var(--lado); }
-.armar h1 { font-size: clamp(34px, 3.7vw, 54px); letter-spacing: -.02em; line-height: 1.04; }
-.frase p { margin-top: 8px; font-size: 19px; color: #cfe1dc; }
+.armar h1 { font-size: clamp(42px, 4.7vw, 70px); letter-spacing: -.02em; line-height: 1.04; }
+.frase p { margin-top: 8px; font-size: 19px; color: #ecd9bd; }
 .escena { display: flex; flex-direction: column; min-width: 0; padding: 18px 32px 26px var(--lado); }
 .muestra { position: relative; flex: 1; min-height: 460px; }
 .muestra svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -51,7 +51,7 @@ a { color: inherit; }
 #medidor { grid-area: 1 / 2 / 3 / 3; display: grid; align-content: start; gap: 22px; padding: 26px clamp(24px, 2.4vw, 40px); background: #fff; color: var(--tinta); }
 label { font-weight: 600; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-legend { padding: 0; margin-bottom: 8px; font: 600 21px/1.2 var(--titulo); }
+legend { padding: 0; margin-bottom: 8px; font: 700 25px/1.1 var(--titulo); }
 small { font-weight: 400; font-size: 15px; }
 input:not([type=range], [type=radio], [type=checkbox]) { width: 100%; min-height: 50px; margin-top: 7px; padding: 10px 14px; border: 2px solid var(--suave); border-radius: 8px; background: #fff; color: inherit; font: inherit; }
 /* Opciones con dibujo: el botón real cubre toda la ficha */
@@ -69,7 +69,7 @@ input:not([type=range], [type=radio], [type=checkbox]) { width: 100%; min-height
 .armar input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 5px; }
 #reglas { display: grid; gap: 12px; }
 .regla { display: grid; grid-template-columns: 1fr auto; }
-.regla output { font: 600 19px/1.3 var(--titulo); font-variant-numeric: tabular-nums; }
+.regla output { font: 700 23px/1.1 var(--titulo); font-variant-numeric: tabular-nums; }
 /* Cada medida se saca como la cinta de un flexómetro: --p es lo que va afuera (0 a 1) y --n, los pasos */
 input[type=range] {
   --p: 0; --n: 10; grid-column: 1 / -1; appearance: none; width: 100%; height: 44px; margin: 0; cursor: pointer; border-radius: 6px;
@@ -83,7 +83,7 @@ input[type=range]::-moz-range-track { height: 44px; background: transparent; }
 input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 44px; border: 0; border-radius: 6px; background: linear-gradient(90deg, transparent 10px, #fff 10px 12px, transparent 12px 14px, #fff 14px 16px, transparent 16px) 50% / 100% 16px no-repeat var(--tinta); }
 input[type=range]::-moz-range-thumb { width: 26px; height: 44px; border: 0; border-radius: 6px; background: linear-gradient(90deg, transparent 10px, #fff 10px 12px, transparent 12px 14px, #fff 14px 16px, transparent 16px) 50% / 100% 16px no-repeat var(--tinta); }
 .valor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 18px; border-top: 2px solid var(--linea); }
-.valor > p:first-child b { display: block; font: 600 36px/1.05 var(--titulo); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.valor > p:first-child b { display: block; font: 700 38px/1 var(--titulo); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 #plazo { color: var(--suave); }
 #agregado, .valor details { flex-basis: 100%; }
 #agregado { font-weight: 600; }
@@ -99,20 +99,20 @@ dd { margin: 0; font-weight: 600; white-space: nowrap; font-variant-numeric: tab
 .pieza svg { width: 100%; height: clamp(210px, 20vw, 310px); padding: 26px 26px 0; overflow: visible; transition: transform .25s; }
 .pieza:hover svg { transform: scale(1.04); }
 .pieza > span { position: relative; flex: 1; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 0 14px; padding: 14px 20px 16px; background: #fff; }
-.pieza strong { font: 600 22px/1.3 var(--titulo); }
+.pieza strong { font: 700 26px/1.2 var(--titulo); }
 .pieza b { font-weight: 600; align-self: center; }
 .pieza small { grid-column: 1 / -1; color: var(--suave); font-size: 16px; }
 .pieza:hover strong { text-decoration: underline; text-underline-offset: 5px; }
 
 /* Tres casos: cada uno abre la tienda ya medida */
-.casos { background: var(--petroleo); color: #fff; }
+.casos { background: var(--tinta); color: #fff; }
 .historia { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px clamp(28px, 5vw, 80px); align-items: end; }
-.historia p { max-width: 56ch; color: #cfe1dc; font-size: 18px; }
+.historia p { max-width: 56ch; color: #ecd9bd; font-size: 18px; }
 #lista-casos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 36px; }
 #lista-casos a { display: grid; gap: 18px; text-decoration: none; border-radius: 8px; }
 #lista-casos svg { width: 100%; height: clamp(260px, 25vw, 360px); }
 #lista-casos a > span { display: grid; gap: 4px; }
-#lista-casos strong { font: 600 24px/1.2 var(--titulo); }
+#lista-casos strong { font: 700 29px/1.1 var(--titulo); }
 #lista-casos b { color: var(--cinta); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .casos :focus-visible { outline-color: #fff; }
 
@@ -124,13 +124,13 @@ dd { margin: 0; font-weight: 600; white-space: nowrap; font-variant-numeric: tab
 #lista-maderas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 #lista-maderas div { position: relative; width: 100%; padding: 20px clamp(20px, 2.4vw, 36px) 22px; }
 #lista-maderas .de-pino div { background: #e6c088; }
-#lista-maderas .de-roble div { background: #bd874b; color: #0b1f1e; }
+#lista-maderas .de-roble div { background: #bd874b; color: #241409; }
 #lista-maderas .de-nogal div { background: #6f452c; color: #fff; }
-#lista-maderas h3 { font-size: 32px; }
+#lista-maderas h3 { font-size: 40px; }
 #lista-maderas p { max-width: 36ch; margin-top: 4px; }
 @media (min-width: 861px) { #lista-maderas p:not(.cuesta) { min-height: 3em; } }
 #lista-maderas .cuesta { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; margin-top: 14px; padding-top: 10px; border-top: 2px solid currentColor; }
-.cuesta b { font: 600 22px/1.3 var(--titulo); }
+.cuesta b { font: 700 27px/1.1 var(--titulo); }
 #lista-maderas a { display: inline-block; padding: 10px 0; font-weight: 600; text-underline-offset: 4px; }
 .de-nogal :focus-visible { outline-color: #fff; }
 
@@ -138,7 +138,7 @@ dd { margin: 0; font-weight: 600; white-space: nowrap; font-variant-numeric: tab
 .pasos { background: var(--cinta); }
 .pasos ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 34px calc(var(--lado) * -1) 0; padding: 0 var(--lado); list-style: none; background: repeating-linear-gradient(90deg, var(--tinta) 0 2px, transparent 2px 16px) 0 0 / 100% 14px no-repeat; }
 .pasos li { padding: 40px 24px 0 16px; background: linear-gradient(var(--tinta), var(--tinta)) 0 0 / 4px 100% no-repeat; }
-.pasos h3 { font-size: 24px; margin-bottom: 4px; }
+.pasos h3 { font-size: 29px; margin-bottom: 4px; }
 
 /* Para el dueño del taller: los pedidos vistos desde el otro lado */
 .talleres { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px clamp(28px, 5vw, 80px); align-items: center; background: #fff; }
@@ -151,7 +151,7 @@ dd { margin: 0; font-weight: 600; white-space: nowrap; font-variant-numeric: tab
 #vista-tablero b, #vista-tablero span:last-child { justify-self: end; }
 #vista-tablero b { align-self: start; padding: 1px 10px; border-radius: 6px; background: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; }
 #vista-tablero [data-estado="0"] b { background: var(--cinta); }
-#vista-tablero [data-estado="2"] b { background: var(--petroleo); color: #fff; }
+#vista-tablero [data-estado="2"] b { background: var(--tinta); color: #fff; }
 .vacio { margin-top: 20px; display: grid; justify-items: start; gap: 18px; }
 #lleno { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 5vw, 80px); margin-top: 28px; align-items: start; }
 #carrito li { display: grid; grid-template-columns: 132px 1fr auto; align-items: center; gap: 18px; padding: 16px 0; border-top: 2px solid var(--linea); }
@@ -166,12 +166,12 @@ dd { margin: 0; font-weight: 600; white-space: nowrap; font-variant-numeric: tab
 .cantidad button:disabled { opacity: .35; }
 #datos { border-radius: 12px; display: grid; gap: 16px; background: #fff; padding: clamp(20px, 2.4vw, 32px); }
 .total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
-.total b { font: 600 32px/1.1 var(--titulo); letter-spacing: -.01em; }
+.total b { font: 700 40px/1 var(--titulo); letter-spacing: -.01em; }
 #listo-en { color: var(--suave); }
 .error { color: var(--rojo); font-weight: 600; }
 .error:empty { display: none; }
 
-.pie { position: relative; overflow: hidden; background: #0b2726; color: #fff; padding: 56px var(--lado) clamp(56px, 11vw, 150px); display: grid; gap: 14px; justify-items: start; }
+.pie { position: relative; overflow: hidden; background: #2b1a10; color: #fff; padding: 56px var(--lado) clamp(56px, 11vw, 150px); display: grid; gap: 14px; justify-items: start; }
 .pie > * { position: relative; }
 .pie p:not(.marca) { max-width: 60ch; }
 .al-panel { padding: 8px 0; font-weight: 600; }
@@ -184,9 +184,9 @@ dd { margin: 0; font-weight: 600; white-space: nowrap; font-variant-numeric: tab
 .firma .kc { font-size: 20px; }
 
 dialog { border: 0; border-radius: 14px; padding: clamp(22px, 4vw, 36px); max-width: min(560px, calc(100vw - 32px)); color: var(--tinta); }
-dialog::backdrop { background: rgb(8 30 30 / .75); }
+dialog::backdrop { background: rgb(30 17 9 / .78); }
 dialog h2 { font-size: 32px; margin-bottom: 10px; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #dcefe3; border-radius: 4px 14px 14px 14px; padding: 16px 18px; font: inherit; margin: 16px 0 22px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #efe3cd; border-radius: 4px 14px 14px 14px; padding: 16px 18px; font: inherit; margin: 16px 0 22px; }
 
 /* Tablero del taller */
 .panel main { padding: 36px var(--lado) 80px; }
@@ -198,7 +198,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #dcefe3; borde
 #tablero h2 span { font: 500 17px 'Hanken Grotesk Variable', sans-serif; color: var(--suave); }
 #tablero section { border-top: 6px solid var(--cinta); padding-top: 14px; min-width: 0; }
 #tablero section:nth-child(2) { border-color: #bd874b; }
-#tablero section:nth-child(3) { border-color: #3d7d7a; }
+#tablero section:nth-child(3) { border-color: #3f5f6b; }
 #tablero section:nth-child(4) { border-color: var(--linea); }
 .orden { background: #fff; border-radius: 10px; padding: 16px 18px 18px; margin-bottom: 12px; display: grid; gap: 8px; justify-items: start; overflow-wrap: anywhere; }
 .orden header { display: flex; justify-content: space-between; align-items: start; gap: 10px; width: 100%; }
@@ -223,11 +223,11 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #dcefe3; borde
 @media (max-width: 1100px) { #tablero { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .cabeza nav a:not(.boton) { display: none; }
-  .marca { font-size: 20px; }
+  .marca { font-size: 25px; }
   .armar { display: block; }
   .frase { padding: 22px var(--lado) 0; }
   .frase p { font-size: 17px; }
-  .escena { padding: 12px var(--lado) 10px; background: var(--petroleo); }
+  .escena { padding: 12px var(--lado) 10px; background: var(--tinta); }
   .muestra { flex: none; min-height: 0; height: min(76vw, 420px); }
   .cabe { margin-top: 6px; font-size: 16px; }
   #medidor { position: relative; padding: 24px var(--lado) 28px; }
@@ -235,7 +235,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #dcefe3; borde
   #lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
   .pieza svg { height: 150px; padding: 16px 14px 0; }
   .pieza > span { grid-template-columns: minmax(0, 1fr); padding: 10px 14px 14px; }
-  .pieza strong { font-size: 19px; line-height: 1.2; }
+  .pieza strong { font-size: 23px; line-height: 1.2; }
   .pieza b { grid-row: 3; }
   .pieza small { font-size: 15px; }
   #lista-maderas li { min-height: 340px; }
@@ -258,3 +258,81 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #dcefe3; borde
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- El taller ----------
+   Las vetas salen de scripts/vetas.py. Pared de nogal, banco de trabajo y hojas de papel. */
+body { background: var(--gris); }
+.aviso { background: #1d1009; }
+.cabeza { background: linear-gradient(rgb(238 205 155 / .62), rgb(238 205 155 / .62)), url('./taller/banco.webp') 0 30% / max(100%, 1100px) 230px; box-shadow: inset 0 -3px 0 #6d4521, 0 3px 10px rgb(43 26 16 / .35); }
+.cabeza .marca { text-shadow: 0 1px 0 rgb(255 235 200 / .7); }
+.armar, .casos, .pie { background: #2b1a10 url('./taller/pared.webp') 50% 0 / max(100%, 1600px) auto; }
+.casos, .pie { background-image: linear-gradient(rgb(35 20 11 / .55), rgb(35 20 11 / .55)), url('./taller/pared.webp'); background-size: auto, max(100%, 1600px) auto; }
+.armar h1, .historia h2 { text-shadow: 0 2px 6px rgb(20 10 4 / .6); }
+.escena { position: relative; padding-inline: 0; padding-bottom: 0; }
+.muestra { margin: 0 clamp(110px, 11vw, 190px); }
+.colgadas img { position: absolute; height: auto; filter: drop-shadow(5px 8px 4px rgb(15 7 2 / .55)); }
+.t-serrucho { left: 2.5%; top: 9%; width: clamp(80px, 8.2vw, 140px); }
+.t-escuadra { right: 2.5%; top: -12%; width: clamp(90px, 8.4vw, 145px); }
+.t-mazo { right: 6.5%; top: 31%; width: clamp(56px, 5.4vw, 92px); }
+.t-formon { right: 2.2%; top: 32%; width: clamp(22px, 2.1vw, 36px); }
+/* La maqueta descansa sobre el banco */
+.banco { position: absolute; inset: auto 0 0; height: 190px; background: url('./taller/banco.webp') 0 0 / max(100%, 1500px) 100%; box-shadow: inset 0 3px 0 #efca93, 0 -10px 22px rgb(15 7 2 / .45); }
+.banco img { position: absolute; height: auto; }
+.t-virutas { left: 5%; top: 34px; width: 150px; }
+.t-lapiz { right: 5%; top: 70px; width: 170px; transform: rotate(-9deg); }
+.cabe { position: relative; margin: 6px 0 0; padding: 10px 20px 16px; }
+.cabe p { background: var(--papel); color: var(--tinta); padding: 6px 16px; border-radius: 3px; box-shadow: 0 2px 5px rgb(43 26 16 / .4); }
+.cabe button, .cabe button:hover { border-color: var(--tinta); background: var(--tinta); color: #fff; border-radius: 4px; }
+.armar .escena :focus-visible { outline-color: var(--tinta); }
+/* Papel del taller: el formulario, el pedido y las órdenes */
+#medidor, #datos { background: var(--papel); }
+#medidor { box-shadow: -8px 0 18px rgb(15 7 2 / .45); z-index: 1; }
+.boton, .cantidad button, input:not([type=range], [type=radio], [type=checkbox]) { border-radius: 4px; }
+.piezas-chicas span, .maderas-chicas span { border-radius: 5px; }
+.maderas-chicas img { display: block; width: 100%; height: 48px; object-fit: cover; }
+/* Los muebles, sobre una repisa de madera */
+.pieza { border-radius: 4px; box-shadow: 0 3px 10px rgb(43 26 16 / .22); }
+.pieza > span { background: var(--papel); border-top: 14px solid; border-image: url('./taller/banco.webp') 60 0 0 0 / 14px 0 0 0 stretch; }
+#lista-casos a { border-radius: 4px; }
+#lista-casos b { color: var(--cinta); }
+.historia .t-garlopa { grid-column: 2; grid-row: 1 / 3; align-self: center; width: 100%; max-width: 560px; height: auto; }
+.historia h2 { align-self: end; }
+.historia p { align-self: start; }
+.maderas { background: var(--gris); }
+#lista-maderas { gap: 4px; background: #2b1a10; }
+#lista-maderas img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#lista-maderas li > div { margin: clamp(170px, 15vw, 230px) clamp(14px, 1.6vw, 26px) 22px; width: auto; flex: 1; border-radius: 3px; box-shadow: 0 4px 12px rgb(20 10 4 / .45); }
+#lista-maderas li > div, #lista-maderas .de-pino div, #lista-maderas .de-roble div, #lista-maderas .de-nogal div { background: var(--papel); color: var(--tinta); }
+.de-nogal :focus-visible { outline-color: var(--tinta); }
+/* La cinta del flexómetro cruza la página; debajo, cada paso con su herramienta */
+.pasos { background: var(--gris); }
+.pasos ol { padding-top: 0; background: repeating-linear-gradient(90deg, var(--tinta) 0 2px, transparent 2px 80px) 0 24px / 100% 20px no-repeat, repeating-linear-gradient(90deg, var(--tinta) 0 2px, transparent 2px 16px) 0 34px / 100% 10px no-repeat, linear-gradient(var(--cinta), var(--cinta)) 0 0 / 100% 44px no-repeat; }
+.pasos li { padding: 66px 24px 0 0; background: none; }
+.pasos li img { display: block; width: auto; max-width: 100%; height: 104px; margin-bottom: 14px; }
+.talleres { background: url('./taller/banco.webp') 0 0 / max(100%, 1800px) 100%; }
+.talleres > div { background: var(--papel); padding: clamp(22px, 2.6vw, 40px); border-radius: 3px; box-shadow: 0 4px 12px rgb(43 26 16 / .4); }
+.talleres h2 { font-size: clamp(34px, 3.4vw, 48px); }
+.talleres .boton.claro { background: var(--papel); }
+.talleres .boton.claro:hover { background: var(--tinta); }
+#vista-tablero li { position: relative; background: var(--papel); border-radius: 2px; padding-left: 34px; box-shadow: 0 3px 8px rgb(43 26 16 / .4); }
+#vista-tablero li::before { content: ''; position: absolute; left: 13px; top: 20px; width: 9px; height: 9px; border-radius: 50%; background: #8b9394; box-shadow: inset 2px 2px 0 #e6eaea, 1px 2px 2px rgb(43 26 16 / .5); }
+#vista-tablero b { background: var(--gris); }
+.orden { background: var(--papel); border-radius: 3px; box-shadow: 0 2px 6px rgb(43 26 16 / .2); }
+.pie .agua { background: linear-gradient(180deg, rgb(255 226 180 / .2), rgb(255 226 180 / .03) 85%); -webkit-background-clip: text; background-clip: text; }
+
+@media (max-width: 1240px) and (min-width: 861px) { .t-serrucho, .t-mazo, .t-formon, .t-escuadra { display: none; } }
+@media (max-width: 860px) {
+  .escena { padding: 12px 0 0; background: url('./taller/pared.webp') 50% 0 / 1100px auto; }
+  .muestra { margin: 0 var(--lado); }
+  .colgadas, .t-lapiz, .t-virutas { display: none; }
+  .banco { height: 116px; }
+  .cabe { margin: 0; padding: 4px 16px 10px; }
+  #medidor { box-shadow: none; }
+  .historia .t-garlopa { grid-column: 1; grid-row: auto; max-width: 420px; }
+  #lista-maderas li > div { margin: 120px 16px 16px; }
+  .pasos ol { padding-top: 44px; }
+  .pasos li { padding: 24px 0 0; }
+  .pasos li img { height: 78px; }
+}
+@media (max-width: 860px) and (min-height: 700px) { .escena { position: sticky; } }
+.valor > p:first-child b, .total b, .cuesta b { letter-spacing: .02em; }

@@ -1,3 +1,6 @@
+import pino from './taller/pino.webp';
+import roble from './taller/roble.webp';
+import nogal from './taller/nogal.webp';
 import { casos, estados, maderas, pared, piezas } from './datos.js';
 import { cajaCuarto, cuarto, dibujo } from './dibujo.js';
 import { agregar, ajustar, contar, desde, desglose, EJES, largoQueCabe, limite, madera, medidas, mensaje, normales, pesos, pieza, plazo, precio, total } from './pedidos.js';
@@ -12,9 +15,9 @@ const LIMITE_PARED = { min: PARED_MIN, max: PARED_MAX, paso: PARED_PASO, fija: f
 let x = { pieza: 'mesa', madera: 'roble', ...normales(pieza('mesa')) };
 let miPared = PARED_NORMAL;
 
-const veta = (m) => `<g fill="none" stroke="${m.lado}" stroke-width="1.6" stroke-opacity=".5">${[8, 20, 30, 43, 52, 66, 80, 88].map((v) => { const c = (90 - v) * 0.12; return `<path d="M0 ${v}C120 ${v - c} 170 ${v - c * 2.4} 250 ${v - c * 2.4}S420 ${v + 6} 600 ${v}"/>`; }).join('')}${[112, 122, 137, 148, 163, 174, 190, 204, 213].map((v) => { const c = (v - 100) * 0.1; return `<path d="M0 ${v}C120 ${v + c} 170 ${v + c + 9} 250 ${v + c + 9}S420 ${v - 5} 600 ${v}"/>`; }).join('')}<ellipse cx="252" cy="101" rx="88" ry="17"/><ellipse cx="248" cy="101" rx="52" ry="10"/><ellipse cx="244" cy="101" rx="20" ry="4"/></g>`;
-$('madera').innerHTML = maderas.map((m) => `<label><input type="radio" name="madera" value="${m.id}"><span><svg viewBox="120 40 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${m.cara}" d="M0 0h600v220H0z"/>${veta(m)}</svg><b>${m.nombre}</b><small id="m-${m.id}"></small></span></label>`).join('');
-$('lista-maderas').innerHTML = maderas.map((m) => `<li class="de-${m.id}"><svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true"><path fill="${m.cara}" d="M0 0h600v220H0z"/>${veta(m)}</svg><div><h3>${m.nombre}</h3><p>${m.detalle}</p><p>${m.consejo}</p><p class="cuesta"><span class="cual"></span><b id="v-${m.id}"></b></p><a href="#armar" data-madera="${m.id}">Ver mi mueble en ${m.nombre.toLowerCase()}</a></div></li>`).join('');
+const VETAS = { pino, roble, nogal };
+$('madera').innerHTML = maderas.map((m) => `<label><input type="radio" name="madera" value="${m.id}"><span><img src="${VETAS[m.id]}" alt="" width="1000" height="620"><b>${m.nombre}</b><small id="m-${m.id}"></small></span></label>`).join('');
+$('lista-maderas').innerHTML = maderas.map((m) => `<li class="de-${m.id}"><img src="${VETAS[m.id]}" alt="Veta de ${m.nombre.toLowerCase()}" width="1000" height="620" loading="lazy"><div><h3>${m.nombre}</h3><p>${m.detalle}</p><p>${m.consejo}</p><p class="cuesta"><span class="cual"></span><b id="v-${m.id}"></b></p><a href="#armar" data-madera="${m.id}">Ver mi mueble en ${m.nombre.toLowerCase()}</a></div></li>`).join('');
 
 function dibujarMuestra() {
   const caben = $('muestra');

@@ -8,6 +8,7 @@ Demostración de [KiboCode](https://www.kibocode.lat): la tienda de un taller de
 - `src/datos.js`: muebles, medidas permitidas, precios, maderas y pedidos de ejemplo.
 - `src/pedidos.js`: las reglas de precio y pedido, probadas en `test/`.
 - `src/dibujo.js`: dibuja cada mueble tabla por tabla, en centímetros; `cuarto()` lo pone contra la pared del cliente y `dibujo()` lo dibuja solo.
+- `src/taller/`: vetas y herramientas, todas dibujadas para este proyecto. Las vetas se generan con `python3 scripts/vetas.py` (numpy y pillow).
 
 Todo se guarda solo en el navegador de quien prueba. No hay servidor, pagos ni datos reales.
 
