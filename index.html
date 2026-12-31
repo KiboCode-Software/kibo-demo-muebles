@@ -6,7 +6,7 @@
   <title>Garlopa y Nogal · Demostración de KiboCode</title>
   <meta name="description" content="Demostración de KiboCode: una tienda de muebles a medida, con precio al instante y pedido en línea.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1b1f3b">
+  <meta name="theme-color" content="#0f3d3e">
   <link rel="icon" href="/icono.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/estilo.css">
 </head>
@@ -15,36 +15,62 @@
   <p class="aviso">Tienda ficticia, creada por <a href="https://www.kibocode.lat">KiboCode</a> como demostración. Los pedidos no son reales.</p>
   <header class="cabeza">
     <a class="marca" href="/">Garlopa y Nogal</a>
-    <nav aria-label="Principal"><a href="#muebles">Muebles</a><a href="#maderas">Maderas</a><a class="boton chico" href="#pedido">Tu pedido <span id="cuantos"></span></a></nav>
+    <nav aria-label="Principal"><a href="#muebles">Muebles</a><a href="#maderas">Maderas</a><a href="#pasos">Cómo funciona</a><a href="#talleres">Para talleres</a><a class="boton chico" href="#pedido">Tu pedido <span id="cuantos"></span></a></nav>
   </header>
   <main id="contenido">
     <section class="armar" id="armar">
-      <div class="texto">
+      <div class="frase">
         <h1>Muebles a la medida de tu pared.</h1>
-        <form id="medidor" novalidate>
-          <div><label for="pieza">Mueble</label><select id="pieza"></select></div>
-          <div id="reglas"></div>
-          <fieldset><legend>Madera</legend><div id="madera" class="maderas-chicas"></div></fieldset>
-          <div class="valor"><p><b id="precio" aria-live="polite"></b><span id="plazo"></span></p><button class="boton" type="submit">Agregar al pedido</button></div>
-          <p id="agregado" role="status"></p>
-        </form>
+        <p>Pon la medida y mira si cabe, cuánto vale y cuánto se demora.</p>
       </div>
-      <div class="muestra" id="muestra" role="img"></div>
+      <div class="escena">
+        <div class="muestra" id="muestra" role="img"></div>
+        <div class="cabe" id="cabe"><p id="cabe-texto" role="status"></p><button type="button" id="ajustar"></button></div>
+      </div>
+      <form id="medidor" novalidate>
+        <fieldset><legend>Mueble</legend><div id="pieza" class="piezas-chicas"></div></fieldset>
+        <fieldset><legend>Medidas</legend><div id="reglas"></div></fieldset>
+        <fieldset><legend>Madera</legend><div id="madera" class="maderas-chicas"></div></fieldset>
+        <div class="valor">
+          <p><b id="precio" aria-live="polite"></b><span id="plazo"></span></p>
+          <button class="boton" type="submit">Agregar al pedido</button>
+          <p id="agregado" role="status"></p>
+          <details><summary>De dónde sale este precio</summary><dl id="cuentas"></dl></details>
+        </div>
+      </form>
     </section>
 
     <section class="catalogo" id="muebles">
-      <h2>Lo que hacemos</h2>
+      <h2>Elige el mueble. La medida la pones tú.</h2>
       <div id="lista"></div>
     </section>
 
+    <section class="casos" id="casos">
+      <div class="historia">
+        <h2>Nos cansamos de oír «me encanta, pero no me cabe».</h2>
+        <p>Por eso no vendemos tallas. Tú pones la medida y nosotros cortamos la madera a partir de ahí. La garlopa, el cepillo largo que deja recta la tabla, hace el resto.</p>
+      </div>
+      <ul id="lista-casos"></ul>
+    </section>
+
     <section class="maderas" id="maderas">
-      <h2>Tres maderas</h2>
+      <h2>Tres maderas. Ninguna es perfecta.</h2>
       <ul id="lista-maderas"></ul>
+    </section>
+
+    <section class="pasos" id="pasos">
+      <h2>Mide tu pared. Nosotros cortamos.</h2>
+      <ol>
+        <li><h3>Mides y pides</h3><p>Mueble, medidas y madera. El precio sale ahí mismo, sin esperar una cotización.</p></li>
+        <li><h3>En taller</h3><p id="dias-taller"></p></li>
+        <li><h3>Listo</h3><p>Acordamos el envío contigo, según dónde vivas.</p></li>
+        <li><h3>Entregado</h3><p>Llega con la medida que pediste. Ni un centímetro más.</p></li>
+      </ol>
     </section>
 
     <section class="pedido" id="pedido">
       <h2>Tu pedido</h2>
-      <div id="vacio" class="vacio"><p>Todavía no has agregado nada.</p><a class="boton" href="#muebles">Ver los muebles</a></div>
+      <div id="vacio" class="vacio"><p>Todavía no hay nada aquí. Empieza por la pared.</p><a class="boton" href="#armar">Medir un mueble</a></div>
       <div id="lleno" hidden>
         <ul id="carrito"></ul>
         <form id="datos" novalidate>
@@ -57,6 +83,16 @@
           <p class="error" id="error" role="alert"></p>
         </form>
       </div>
+    </section>
+
+    <section class="talleres" id="talleres">
+      <div>
+        <h2>¿Tienes un taller? Esto es lo que verías tú.</h2>
+        <p>Cada pedido llega con el mueble, la madera, las medidas y el precio. Tú lo pasas de Nuevo a Entregado, y cambias los precios cuando quieras.</p>
+        <p>Haz un pedido de prueba arriba y búscalo aquí.</p>
+        <div class="acciones"><a class="boton" href="/panel.html">Abrir el tablero</a><a class="boton claro" href="https://www.kibocode.lat">Quiero algo así</a></div>
+      </div>
+      <ol id="vista-tablero" aria-label="Últimos pedidos del tablero"></ol>
     </section>
   </main>
   <footer class="pie">

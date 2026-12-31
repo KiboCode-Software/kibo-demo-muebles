@@ -1,6 +1,6 @@
 // Cada mueble es una lista de tablas en centímetros. Se dibujan en perspectiva simple,
 // así el dibujo siempre tiene las medidas que eligió el cliente.
-import { limite, madera, pieza } from './pedidos.js';
+import { madera, pieza } from './pedidos.js';
 
 const CX = 0.4; // cuánto corre a la derecha lo que está más al fondo
 const CY = 0.28; // cuánto sube
@@ -86,36 +86,102 @@ const hacer = {
   },
 };
 
-/**
- * Dibuja un mueble. Con `cotas` (tamaño de la letra en centímetros) añade las medidas y deja
- * espacio para la más grande, así al cambiar una medida el mueble crece de verdad.
- */
-export function dibujo(x, { cotas = 0 } = {}) {
+const TINTA = '#10312f';
+const CINTA = '#ffd02b';
+const forma = (color, puntos, extra = '') => `<path fill="${color}" ${extra} d="M${puntos.map((q) => pt(...q)).join('L')}z"/>`;
+const cuerpo = (x) => hacer[x.pieza](madera(x.madera), x.largo, x.alto, x.fondo).join('');
+const sombra = ({ largo: w, fondo: d }) => forma(TINTA, [[-3, 0, -2], [w + 4, 0, -2], [w + 8, 0, d], [1, 0, d]], 'fill-opacity=".22"');
+
+/** Un mueble solo, para el catálogo y las miniaturas. */
+export function dibujo(x) {
+  const { largo: w, alto: h, fondo: d } = x;
+  const aire = Math.max(w, h) * 0.12;
+  const alto = h + d * CY;
+  const piso = `<path fill="${TINTA}" fill-opacity=".12" d="M-3000 ${n(-d * CY - 5)}H3000V3000H-3000z"/>`;
+  return `<svg viewBox="${[-aire, -alto - aire, w + d * CX + aire * 2, alto + aire * 2].map(n).join(' ')}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${piso}${sombra(x)}${cuerpo(x)}</svg>`;
+}
+
+const TECHO = 250;
+const FRENTE = 70; // piso libre delante del mueble
+const GROSOR = 7;
+const cuadro = (x, y, z, w, h, color) => forma('#fff', [[x, y, z], [x + w, y, z], [x + w, y + h, z], [x, y + h, z]]) + forma(color, [[x + 4, y + 4, z], [x + w - 4, y + 4, z], [x + w - 4, y + h - 4, z], [x + 4, y + h - 4, z]]);
+/** Lo que acompaña a cada mueble, también a escala. Va detrás de él. */
+const ambiente = {
+  mesa: (w, d) => {
+    const x = w / 2 + (d / 2) * CX;
+    const y = -165 - (d / 2) * CY;
+    return `<path stroke="${TINTA}" stroke-width="1" d="M${n(x)} ${n(-TECHO - d * CY)}V${n(y)}"/><path fill="${TINTA}" d="M${n(x - 24)} ${n(y + 18)}C${n(x - 22)} ${n(y - 4)} ${n(x + 22)} ${n(y - 4)} ${n(x + 24)} ${n(y + 18)}z"/><path fill="${CINTA}" d="M${n(x - 24)} ${n(y + 18)}h48l-3 3h-42z"/>`;
+  },
+  biblioteca: () => '',
+  cama: (w, d) => cuadro(w / 2 - 42, 125, d, 38, 50, '#2f6f6c') + cuadro(w / 2 + 4, 125, d, 38, 50, '#d98f6e'),
+  silla: (w, d) => cuadro(w / 2 - 25, 120, d, 50, 66, '#d98f6e'),
+  tv: (w, d) => forma('#17201f', [[w / 2 - 55, 88, d], [w / 2 + 55, 88, d], [w / 2 + 55, 150, d], [w / 2 - 55, 150, d]]) + forma('#2c3d3c', [[w / 2 - 52, 91, d], [w / 2 + 20, 91, d], [w / 2 - 10, 147, d], [w / 2 - 52, 147, d]]),
+  escritorio: (w, d) => cuadro(w / 2 - 45, 118, d, 40, 54, '#2f6f6c') + cuadro(w / 2 + 3, 118, d, 40, 30, '#d98f6e'),
+};
+function mata(x, z) {
+  const [px, py] = pt(x, 0, z).split(',').map(Number);
+  const hoja = (dx, dy, c) => `<path fill="${c}" d="M${px} ${n(py - 26)}Q${n(px + dx * 0.1 - 9)} ${n(py - 26 + dy * 0.6)} ${n(px + dx)} ${n(py - 26 + dy)}Q${n(px + dx * 0.9 + 6)} ${n(py - 26 + dy * 0.4)} ${px} ${n(py - 26)}z"/>`;
+  return `<ellipse cx="${n(px + 5)}" cy="${py}" rx="19" ry="4" fill="${TINTA}" fill-opacity=".22"/>${hoja(-24, -44, '#2c6b4f')}${hoja(25, -42, '#23573f')}${hoja(-10, -68, '#3a8361')}${hoja(12, -62, '#2c6b4f')}${hoja(-28, -20, '#3a8361')}${hoja(28, -20, '#2c6b4f')}<path fill="#f4f2ec" d="M${px - 13} ${n(py - 28)}h26l-4 28h-18z"/><path fill="#d4d6d0" d="M${px + 4} ${n(py - 28)}h9l-4 28h-7z"/>`;
+}
+
+/** Ventana del cuarto: [x, y, ancho, alto]. `s` es el tamaño de la letra en centímetros. */
+export function cajaCuarto({ largo: w, fondo: d }, pared, s) {
+  const a = (w - pared) / 2;
+  const izq = Math.min(a - FRENTE * CX - GROSOR, 0) - 2;
+  const der = Math.max(a + pared + d * CX, w + d * CX + s * 5.2) + 2;
+  const arriba = -TECHO - d * CY - GROSOR - s * 2.3;
+  return [izq, arriba, der - izq, FRENTE * CY + GROSOR + s * 2.7 - arriba];
+}
+/** El mueble contra la pared del cliente. Todo, hasta las matas y los cuadros, está a la misma escala. */
+export function cuarto(x, pared, s) {
   const p = pieza(x.pieza);
   const { largo: w, alto: h, fondo: d } = x;
-  const max = (e) => (cotas ? limite(p, e).max : x[e]);
-  const c = caja(x, cotas);
-  const cx = (max('largo') - w) / 2;
-  const cuerpo = hacer[p.id](madera(x.madera), w, h, d).join('');
-  const sombra = `<path fill="#1b1f3b" fill-opacity=".2" d="M${pt(-3, 0, -2)}L${pt(w + 4, 0, -2)}L${pt(w + 6, 0, d)}L${pt(1, 0, d)}z"/>`;
-  const piso = `<path fill="#1b1f3b" fill-opacity=".13" d="M-3000 ${n(-max('fondo') * CY - 5)}H3000V3000H-3000z"/>`;
-  let lineas = '';
-  if (cotas) {
-    const s = cotas;
-    const linea = (a, b) => `M${a}L${b}`;
-    const t = (px, py, texto, ancla = 'middle') => `<text x="${n(px)}" y="${n(py)}" text-anchor="${ancla}" font-size="${n(s)}">${texto} cm</text>`;
-    const y0 = s * 0.7;
-    const xd = w + d * CX + s * 0.7;
-    const yd = -d * CY;
-    lineas = `<g class="cotas"><path fill="none" stroke="#1b1f3b" stroke-width="${n(s * 0.09)}" d="${linea(`0 ${n(y0)}`, `${w} ${n(y0)}`)}${linea(`0 ${n(y0 - s * 0.3)}`, `0 ${n(y0 + s * 0.3)}`)}${linea(`${w} ${n(y0 - s * 0.3)}`, `${w} ${n(y0 + s * 0.3)}`)}${linea(`${n(xd)} ${n(yd)}`, `${n(xd)} ${n(yd - h)}`)}${linea(`${n(xd - s * 0.3)} ${n(yd)}`, `${n(xd + s * 0.3)} ${n(yd)}`)}${linea(`${n(xd - s * 0.3)} ${n(yd - h)}`, `${n(xd + s * 0.3)} ${n(yd - h)}`)}${linea(`${n(w + s * 0.6)} ${n(s * 0.1)}`, `${n(w + d * CX + s * 0.6)} ${n(yd + s * 0.1)}`)}"/>${t(w / 2, y0 + s * 1.25, w)}${t(xd + s * 0.4, yd - h / 2 + s * 0.35, h, 'start')}${t(w + (d * CX) / 2 + s * 0.9, yd / 2 + s * 0.95, d, 'start')}</g>`;
-  }
-  return `<svg viewBox="${c.map(n).join(' ')}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${piso}<g transform="translate(${n(cx)})">${sombra}${cuerpo}${lineas}</g></svg>`;
-}
-/** Ventana del dibujo: [x, y, ancho, alto]. */
-export function caja(x, cotas) {
-  const p = pieza(x.pieza);
-  const m = (e) => (cotas ? limite(p, e).max : x[e]);
-  const aire = cotas ? cotas * 0.5 : Math.max(m('largo'), m('alto')) * 0.12;
-  const alto = m('alto') + m('fondo') * CY;
-  return [-aire, -alto - aire, m('largo') + m('fondo') * CX + aire * 2 + cotas * 4.2, alto + aire * 2 + cotas * 1.8];
+  const a = (w - pared) / 2;
+  const b = a + pared;
+  const f = -FRENTE;
+  const alfombra = !p.aLoLargo;
+  const libre = a <= -52;
+  const sol = (u, v) => { // manchas de sol de una ventana, inclinadas sobre la pared
+    const sx = b - 150 + u * 44 + v * 14;
+    return forma('#fff', [[sx, 95 + v * 58, d], [sx + 40, 95 + v * 58, d], [sx + 53, 149 + v * 58, d], [sx + 13, 149 + v * 58, d]], 'fill-opacity=".34"');
+  };
+  const tablas = [];
+  for (let z = f + 22; z < d; z += 22) tablas.push(`M${pt(a, 0, z)}L${pt(b, 0, z)}`);
+  const sala = [
+    forma(p.pared, [[a, 0, d], [b, 0, d], [b, TECHO, d], [a, TECHO, d]]),
+    pared >= 240 ? sol(0, 0) + sol(1, 0) + sol(0, 1) + sol(1, 1) : '',
+    forma(p.pared, [[a, 0, f], [a, 0, d], [a, TECHO, d], [a, TECHO, f]]),
+    forma(TINTA, [[a, 0, f], [a, 0, d], [a, TECHO, d], [a, TECHO, f]], 'fill-opacity=".14"'),
+    forma('#d9cdbb', [[a, 0, f], [b, 0, f], [b, 0, d], [a, 0, d]]),
+    `<path fill="none" stroke="#b9aa94" stroke-width=".7" d="${tablas.join('')}"/>`,
+    forma('#fff', [[a, 0, d], [b, 0, d], [b, 9, d], [a, 9, d]]),
+    forma('#dfe5e1', [[a, 0, f], [a, 0, d], [a, 9, d], [a, 9, f]]),
+    // Los cortes del cuarto: grosor de pared y piso.
+    forma('#fff', [[a - GROSOR, TECHO, f], [a, TECHO, f], [a, TECHO, d], [b, TECHO, d], [b, TECHO + GROSOR, d], [a - GROSOR, TECHO + GROSOR, d]]),
+    forma('#e4e9e6', [[a - GROSOR, -GROSOR, f], [a, -GROSOR, f], [a, TECHO, f], [a - GROSOR, TECHO, f]]),
+    forma('#a8967c', [[a, -GROSOR, f], [b, -GROSOR, f], [b, 0, f], [a, 0, f]]),
+    forma('#8a7960', [[b, -GROSOR, f], [b, -GROSOR, d], [b, 0, d], [b, 0, f]]),
+    alfombra ? forma('#3d7d7a', [[Math.max(a + 4, -28), 0, -34], [Math.min(b - 4, w + 28), 0, -34], [Math.min(b - 4, w + 28), 0, d - 8], [Math.max(a + 4, -28), 0, d - 8]]) : '',
+  ].join('');
+
+  const etiqueta = (cx, cy, texto) => {
+    const an = s * (texto.length * 0.54 + 0.9);
+    return `<rect x="${n(cx - an / 2)}" y="${n(cy - s * 0.75)}" width="${n(an)}" height="${n(s * 1.5)}" rx="${n(s * 0.25)}" fill="${CINTA}"/><text x="${n(cx)}" y="${n(cy + s * 0.35)}" text-anchor="middle" font-size="${n(s)}">${texto}</text>`;
+  };
+  const raya = (camino) => `<path fill="none" stroke="#fff" stroke-width="${n(s * 0.3)}" d="${camino}"/><path fill="none" stroke="${TINTA}" stroke-width="${n(s * 0.12)}" d="${camino}"/>`;
+  const yb = FRENTE * CY + GROSOR + s * 1.35;
+  const xd = w + d * CX + s * 0.9;
+  const yd = -d * CY;
+  const g = s * 0.6;
+  const k = s * 0.35;
+  // La cinta del flexómetro, sobre el borde de arriba de la pared.
+  const cx0 = a + d * CX;
+  const cy0 = -TECHO - d * CY - GROSOR - s * 1.9;
+  const marcas = [];
+  for (let m = 10; m < pared; m += 10) marcas.push(`M${n(cx0 + m)} ${n(cy0 + s * 1.6)}v${n(-s * (m % 50 ? 0.3 : 0.6))}`);
+  const cotas = `<g class="cotas"><path fill="${CINTA}" d="M${n(cx0)} ${n(cy0)}h${pared}v${n(s * 1.6)}h${-pared}z"/><path stroke="${TINTA}" stroke-width="${n(s * 0.08)}" d="${marcas.join('')}"/>${etiqueta(cx0 + pared / 2, cy0 + s * 0.75, `Tu pared: ${pared} cm`)}
+<path fill="none" stroke="${CINTA}" stroke-width="${n(s * 0.14)}" d="M0 ${n(yb)}H${w}M0 ${n(yb - k)}v${n(k * 2)}M${w} ${n(yb - k)}v${n(k * 2)}"/>${etiqueta(w / 2, yb, `${w} cm`)}
+${raya(`M${n(xd)} ${n(yd)}V${n(yd - h)}M${n(xd - k)} ${n(yd)}h${n(k * 2)}M${n(xd - k)} ${n(yd - h)}h${n(k * 2)}`)}${etiqueta(xd + s * 1.9, yd - h / 2 - s * 0.3, `${h} cm`)}
+${raya(`M${n(w + g)} 0L${n(w + d * CX + g)} ${n(yd)}`)}${etiqueta(w + (d * CX) / 2 + g + s * 2.3, Math.max(yd / 2, yd - h / 2 + s * 1.5) + s * 0.4, `${d} cm`)}</g>`;
+  return `<svg viewBox="${cajaCuarto(x, pared, s).map(n).join(' ')}" aria-hidden="true">${sala}${ambiente[p.id](w, d)}${libre ? mata(a + 26, d - 16) : ''}${sombra(x)}${cuerpo(x)}${cotas}</svg>`;
 }

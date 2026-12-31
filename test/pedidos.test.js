@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ejemplos, piezas } from '../src/datos.js';
-import { agregar, ajustar, contar, desde, limite, mensaje, normales, pesos, pieza, plazo, precio, siguiente, total } from '../src/pedidos.js';
-import { dibujo } from '../src/dibujo.js';
+import { casos, ejemplos, piezas } from '../src/datos.js';
+import { agregar, ajustar, contar, desde, desglose, largoQueCabe, limite, mensaje, normales, pesos, pieza, plazo, precio, siguiente, total } from '../src/pedidos.js';
+import { cuarto, dibujo } from '../src/dibujo.js';
 
 const mesa = (x) => ({ pieza: 'mesa', madera: 'pino', ...normales(pieza('mesa')), ...x });
 
@@ -28,6 +28,37 @@ test('las medidas quedan dentro de lo que el taller puede hacer', () => {
   assert.equal(ajustar(p, 'largo', 'x'), 180);
   assert.equal(ajustar(p, 'alto', 90), 75);
   assert.equal(limite(p, 'alto').fija, true);
+});
+test('los precios y plazos son los del catálogo del taller', () => {
+  const tabla = { // desde, pino, roble, nogal, días
+    mesa: [720, 980, 1320, 1670, 20], biblioteca: [630, 1150, 1550, 1960, 25], cama: [1050, 1240, 1670, 2110, 20],
+    silla: [290, 290, 390, 490, 15], tv: [660, 890, 1200, 1510, 20], escritorio: [580, 760, 1030, 1290, 15],
+  };
+  assert.deepEqual(piezas.map((p) => p.id), Object.keys(tabla));
+  for (const p of piezas) {
+    const enMadera = ['pino', 'roble', 'nogal'].map((m) => precio({ pieza: p.id, madera: m, ...normales(p) }) / 1000);
+    assert.deepEqual([desde(p) / 1000, ...enMadera, p.dias], tabla[p.id], p.id);
+  }
+});
+test('los casos son muebles que el taller hace y que caben', () => {
+  for (const c of casos) {
+    for (const e of ['largo', 'alto', 'fondo']) assert.equal(ajustar(pieza(c.x.pieza), e, c.x[e]), c.x[e]);
+    assert.ok(c.x.largo <= c.pared);
+  }
+});
+test('el desglose siempre suma el precio', () => {
+  for (const p of piezas) for (const k of ['min', 'normal', 'max']) for (const m of ['pino', 'roble', 'nogal']) {
+    const x = { pieza: p.id, madera: m, ...Object.fromEntries(['largo', 'alto', 'fondo'].map((e) => [e, limite(p, e)[k]])) };
+    const d = desglose(x, { mesa: 1234567 });
+    assert.equal(d.base + d.medida + d.madera, precio(x, { mesa: 1234567 }));
+  }
+});
+test('el largo que se ofrece cabe en la pared', () => {
+  const p = pieza('escritorio');
+  assert.equal(largoQueCabe(p, 100), 100);
+  assert.equal(largoQueCabe(p, 500), 180);
+  assert.equal(largoQueCabe(pieza('cama'), 150), 140);
+  assert.equal(largoQueCabe(pieza('mesa'), 110), null);
 });
 test('lo mismo se suma y lo distinto va aparte', () => {
   let c = agregar(agregar([], mesa()), mesa());
@@ -56,8 +87,12 @@ test('el mensaje lleva todos los datos', () => {
 test('cada pieza se dibuja en su medida mínima y máxima', () => {
   for (const p of piezas) for (const k of ['min', 'max']) {
     const x = Object.fromEntries(['largo', 'alto', 'fondo'].map((e) => [e, limite(p, e)[k]]));
-    const svg = dibujo({ pieza: p.id, madera: 'roble', ...x }, { cotas: 1 });
-    assert.doesNotMatch(svg, /NaN|undefined/);
-    assert.match(svg, new RegExp(`${x.largo} cm`));
+    const m = { pieza: p.id, madera: 'roble', ...x };
+    assert.doesNotMatch(dibujo(m), /NaN|undefined/);
+    for (const ancho of [100, 500]) {
+      const svg = cuarto(m, ancho, 8);
+      assert.doesNotMatch(svg, /NaN|undefined/);
+      for (const v of [x.largo, x.alto, x.fondo, `Tu pared: ${ancho}`]) assert.match(svg, new RegExp(`>${v} cm<`));
+    }
   }
 });

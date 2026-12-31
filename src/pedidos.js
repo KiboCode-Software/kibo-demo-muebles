@@ -24,6 +24,18 @@ export function precio(x, precios = {}) {
   const tamano = EJES.reduce((t, e) => t * (x[e] / limite(p, e).normal), 1);
   return Math.round(((precios[p.id] ?? p.base) * (0.45 + 0.55 * tamano) * madera(x.madera).factor) / 1e4) * 1e4;
 }
+/** Por qué vale lo que vale: base + medida + madera, siempre suma el precio exacto. */
+export function desglose(x, precios = {}) {
+  const p = pieza(x.pieza);
+  const base = precio({ ...x, ...normales(p), madera: 'pino' }, precios);
+  const enPino = precio({ ...x, madera: 'pino' }, precios);
+  return { base, medida: enPino - base, madera: precio(x, precios) - enPino };
+}
+/** El largo más grande que el taller hace y cabe en esa pared; null si no hay ninguno. */
+export function largoQueCabe(p, pared) {
+  const { min, max, paso } = limite(p, 'largo');
+  return pared < min ? null : Math.min(max, min + Math.floor((pared - min) / paso) * paso);
+}
 export function desde(p, precios = {}) {
   return precio({ pieza: p.id, madera: 'pino', ...Object.fromEntries(EJES.map((e) => [e, limite(p, e).min])) }, precios);
 }

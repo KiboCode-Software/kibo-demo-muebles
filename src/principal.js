@@ -1,55 +1,106 @@
-import { maderas, piezas } from './datos.js';
-import { caja, dibujo } from './dibujo.js';
-import { agregar, ajustar, contar, desde, EJES, limite, madera, medidas, mensaje, normales, pesos, pieza, plazo, precio, total } from './pedidos.js';
+import { casos, estados, maderas, pared, piezas } from './datos.js';
+import { cajaCuarto, cuarto, dibujo } from './dibujo.js';
+import { agregar, ajustar, contar, desde, desglose, EJES, largoQueCabe, limite, madera, medidas, mensaje, normales, pesos, pieza, plazo, precio, total } from './pedidos.js';
 import { alCambiar, guardar, leer } from './memoria.js';
 
 const $ = (id) => document.getElementById(id);
 const NOMBRES = { largo: 'Largo', alto: 'Alto', fondo: 'Fondo' };
-const nombreEje = (p, eje) => (p.id === 'cama' && eje === 'largo' ? 'Ancho del colchón' : NOMBRES[eje]);
+const nombreEje = (p, eje) => (eje === 'pared' ? 'Ancho de tu pared' : p.id === 'cama' && eje === 'largo' ? 'Ancho del colchón' : NOMBRES[eje]);
 const visibles = (e) => piezas.filter((p) => !e.ocultas[p.id]);
+const [PARED_MIN, PARED_NORMAL, PARED_MAX, PARED_PASO] = pared;
+const LIMITE_PARED = { min: PARED_MIN, max: PARED_MAX, paso: PARED_PASO, fija: false };
 let x = { pieza: 'mesa', madera: 'roble', ...normales(pieza('mesa')) };
+let miPared = PARED_NORMAL;
 
-$('madera').innerHTML = maderas.map((m) => `<label><input type="radio" name="madera" value="${m.id}"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="${m.cara}" d="M0 0h24v24H0z"/><path fill="none" stroke="${m.lado}" d="M0 6q12-4 24 0M0 13q12 5 24 0M0 19q12-3 24 0"/></svg>${m.nombre}</span></label>`).join('');
-$('lista-maderas').innerHTML = maderas.map((m) => `<li><svg viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path fill="${m.cara}" d="M0 0h400v220H0z"/><g fill="none" stroke="${m.lado}" stroke-width="2" stroke-opacity=".6">${[14, 38, 58, 84, 140, 166, 188, 208].map((y) => `<path d="M0 ${y}C90 ${y - 10} 130 ${y < 110 ? y - 26 : y + 26} 210 ${y < 110 ? y - 22 : y + 22}S330 ${y + 8} 400 ${y}"/>`).join('')}<ellipse cx="212" cy="111" rx="58" ry="16"/><ellipse cx="212" cy="111" rx="30" ry="7"/></g></svg><h3>${m.nombre}</h3><p>${m.detalle}</p></li>`).join('');
+const veta = (m) => `<g fill="none" stroke="${m.lado}" stroke-width="1.6" stroke-opacity=".5">${[8, 20, 30, 43, 52, 66, 80, 88].map((v) => { const c = (90 - v) * 0.12; return `<path d="M0 ${v}C120 ${v - c} 170 ${v - c * 2.4} 250 ${v - c * 2.4}S420 ${v + 6} 600 ${v}"/>`; }).join('')}${[112, 122, 137, 148, 163, 174, 190, 204, 213].map((v) => { const c = (v - 100) * 0.1; return `<path d="M0 ${v}C120 ${v + c} 170 ${v + c + 9} 250 ${v + c + 9}S420 ${v - 5} 600 ${v}"/>`; }).join('')}<ellipse cx="252" cy="101" rx="88" ry="17"/><ellipse cx="248" cy="101" rx="52" ry="10"/><ellipse cx="244" cy="101" rx="20" ry="4"/></g>`;
+$('madera').innerHTML = maderas.map((m) => `<label><input type="radio" name="madera" value="${m.id}"><span><svg viewBox="120 40 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${m.cara}" d="M0 0h600v220H0z"/>${veta(m)}</svg><b>${m.nombre}</b><small id="m-${m.id}"></small></span></label>`).join('');
+$('lista-maderas').innerHTML = maderas.map((m) => `<li class="de-${m.id}"><svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true"><path fill="${m.cara}" d="M0 0h600v220H0z"/>${veta(m)}</svg><div><h3>${m.nombre}</h3><p>${m.detalle}</p><p>${m.consejo}</p><p class="cuesta"><span class="cual"></span><b id="v-${m.id}"></b></p><a href="#armar" data-madera="${m.id}">Ver mi mueble en ${m.nombre.toLowerCase()}</a></div></li>`).join('');
 
 function dibujarMuestra() {
   const caben = $('muestra');
   if (!caben.clientWidth || !caben.clientHeight) return; // aún sin estilos: el ResizeObserver vuelve a llamar
-  // Letra de 17 px en pantalla, sea cual sea el tamaño del mueble y del dispositivo.
+  // Letra de 15 px en pantalla, sea cual sea el tamaño del cuarto y del dispositivo.
   let letra = 8;
-  for (let i = 0; i < 4; i++) {
-    const [, , w, h] = caja(x, letra);
-    letra = 17 * Math.max(w / caben.clientWidth, h / caben.clientHeight);
+  for (let i = 0; i < 6; i++) {
+    const [, , w, h] = cajaCuarto(x, miPared, letra);
+    letra = 15 * Math.max(w / caben.clientWidth, h / caben.clientHeight);
   }
-  caben.innerHTML = dibujo(x, { cotas: letra });
-  caben.setAttribute('aria-label', `${pieza(x.pieza).nombre} en ${madera(x.madera).nombre.toLowerCase()}, ${medidas(x)}`);
-  $('armar').style.backgroundColor = pieza(x.pieza).pared;
+  caben.innerHTML = cuarto(x, miPared, letra);
+  caben.setAttribute('aria-label', `${pieza(x.pieza).nombre} en ${madera(x.madera).nombre.toLowerCase()}, ${medidas(x)}, contra una pared de ${miPared} cm`);
+}
+/** Dice si cabe y, cuando ayuda, ofrece el largo que mejor le queda a la pared. */
+function pintarCabe() {
+  const p = pieza(x.pieza);
+  const sobra = miPared - x.largo;
+  const mejor = limite(p, 'largo').fija ? null : largoQueCabe(p, miPared);
+  $('cabe').classList.toggle('no', sobra < 0);
+  $('cabe-texto').textContent = sobra < 0
+    ? `No cabe: se pasa ${-sobra} cm.${mejor === null ? ' Prueba con otro mueble.' : ''}`
+    : sobra === 0 ? 'Cabe justo, de lado a lado.' : `Cabe: quedan ${String(sobra / 2).replace('.', ',')} cm libres a cada lado.`;
+  $('ajustar').hidden = mejor === null || mejor === x.largo || (sobra >= 0 && !p.aLoLargo);
+  $('ajustar').textContent = `${sobra < 0 ? 'Ajustar' : 'Alargar'} a ${mejor} cm`;
+  $('ajustar').dataset.largo = mejor;
 }
 function pintarValores() {
   const e = leer();
   const p = pieza(x.pieza);
-  for (const eje of EJES) { const o = $(`o-${eje}`); if (o) o.textContent = `${x[eje]} cm`; }
+  for (const eje of ['pared', ...EJES]) {
+    const r = $(`r-${eje}`);
+    if (!r) continue;
+    const v = eje === 'pared' ? miPared : x[eje];
+    r.value = v;
+    r.setAttribute('aria-valuetext', `${v} centímetros`);
+    r.style.setProperty('--p', (v - r.min) / (r.max - r.min));
+    r.style.setProperty('--n', (r.max - r.min) / r.step);
+    $(`o-${eje}`).textContent = `${v} cm`;
+  }
   $('precio').textContent = pesos(precio(x, e.precios));
-  $('plazo').textContent = `En ${p.dias} días hábiles`;
+  $('plazo').textContent = `Listo en ${p.dias} días hábiles`;
+  for (const m of maderas) $(`m-${m.id}`).textContent = $(`v-${m.id}`).textContent = pesos(precio({ ...x, madera: m.id }, e.precios));
+  document.querySelectorAll('.cual').forEach((c) => { c.textContent = `${p.nombre}, ${medidas(x)}`; });
+  const d = desglose(x, e.precios);
+  const mas = (v) => (v < 0 ? `− ${pesos(-v)}` : `+ ${pesos(v)}`);
+  $('cuentas').innerHTML = [[`${p.nombre} en pino, medida normal`, pesos(d.base)], ['Por tus medidas', mas(d.medida)], [`Por la madera: ${madera(x.madera).nombre.toLowerCase()}`, mas(d.madera)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  pintarCabe();
   dibujarMuestra();
 }
 function pintarMedidor() {
-  const e = leer();
   const p = pieza(x.pieza);
-  $('pieza').innerHTML = visibles(e).map((q) => `<option value="${q.id}">${q.nombre}</option>`).join('');
-  $('pieza').value = x.pieza;
+  document.querySelector(`[name=pieza][value=${x.pieza}]`).checked = true;
   document.querySelector(`[name=madera][value=${x.madera}]`).checked = true;
-  const variables = EJES.filter((eje) => !limite(p, eje).fija);
+  const variables = ['pared', ...EJES.filter((eje) => !limite(p, eje).fija)];
   $('reglas').innerHTML = variables.map((eje) => {
-    const l = limite(p, eje);
-    return `<div class="regla"><label for="r-${eje}">${nombreEje(p, eje)}</label><output id="o-${eje}" for="r-${eje}"></output><input type="range" id="r-${eje}" data-eje="${eje}" min="${l.min}" max="${l.max}" step="${l.paso}" value="${x[eje]}"></div>`;
-  }).join('') || '<p>Esta pieza tiene una sola medida.</p>';
+    const l = eje === 'pared' ? LIMITE_PARED : limite(p, eje);
+    return `<div class="regla"><label for="r-${eje}">${nombreEje(p, eje)}</label><output id="o-${eje}" for="r-${eje}"></output><input type="range" id="r-${eje}" data-eje="${eje}" min="${l.min}" max="${l.max}" step="${l.paso}"></div>`;
+  }).join('') + (variables.length === 1 ? `<p>Esta pieza tiene una sola medida: ${medidas(x)}.</p>` : '');
   pintarValores();
 }
 function pintarCatalogo() {
   const e = leer();
-  $('lista').innerHTML = visibles(e).map((p) => `<a href="#armar" class="pieza" data-pieza="${p.id}">${dibujo({ pieza: p.id, madera: 'roble', ...normales(p) })}<span><strong>${p.nombre}</strong><span>Desde ${pesos(desde(p, e.precios))}</span></span></a>`).join('');
+  const suyas = visibles(e);
+  $('pieza').innerHTML = suyas.map((p) => `<label><input type="radio" name="pieza" value="${p.id}"><span>${dibujo({ pieza: p.id, madera: 'roble', ...normales(p) })}<b>${p.corto ?? p.nombre}</b></span></label>`).join('');
+  $('lista').innerHTML = suyas.map((p) => {
+    const l = limite(p, 'largo');
+    return `<a href="#armar" class="pieza" data-pieza="${p.id}">${dibujo({ pieza: p.id, madera: 'roble', ...normales(p) })}<span><strong>${p.nombre}</strong><b>Desde ${pesos(desde(p, e.precios))}</b><small>${l.fija ? `${l.min} cm de ancho` : `De ${l.min} a ${l.max} cm de ancho`}, en ${p.dias} días hábiles</small></span></a>`;
+  }).join('');
   $('lista').querySelectorAll('.pieza').forEach((a) => { a.style.backgroundColor = pieza(a.dataset.pieza).pared; });
+  const dias = suyas.map((p) => p.dias);
+  const [menos, mas] = [Math.min(...dias), Math.max(...dias)];
+  $('dias-taller').textContent = `Cortamos y armamos. Son ${menos === mas ? menos : `${menos} a ${mas}`} días hábiles, según la pieza.`;
+  $('lista-casos').innerHTML = casos.map((c, i) => (e.ocultas[c.x.pieza] ? '' : `<li><a href="#armar" data-caso="${i}">${cuarto(c.x, c.pared, 16)}<span><strong>${c.titulo}</strong><span>${c.texto}</span><b>${pieza(c.x.pieza).nombre} en ${madera(c.x.madera).nombre.toLowerCase()}, ${pesos(precio(c.x, e.precios))}</b></span></a></li>`)).join('');
+}
+/** Los pedidos más recientes, tal como están en el tablero. Lo que escribió el cliente entra como texto. */
+function pintarTablero() {
+  $('vista-tablero').replaceChildren(...[...leer().pedidos].sort((a, b) => b.fecha - a.fecha).slice(0, 4).map((o) => {
+    const li = document.createElement('li');
+    li.dataset.estado = estados.indexOf(o.estado);
+    const poner = (tag, texto) => { const n = document.createElement(tag); n.textContent = texto; li.append(n); };
+    poner('strong', o.nombre + (o.ejemplo ? ' (ejemplo)' : ''));
+    poner('b', o.estado);
+    poner('span', o.items.map((i) => `${i.cantidad} × ${pieza(i.pieza).nombre} en ${madera(i.madera).nombre.toLowerCase()}, ${medidas(i)}`).join('; '));
+    poner('span', pesos(total(o.items)));
+    return li;
+  }));
 }
 function pintarPedido(foco) {
   const { carrito, precios } = leer();
@@ -75,20 +126,35 @@ function pintar() {
   const e = leer();
   // El taller pudo ocultar una pieza desde su tablero.
   if (e.ocultas[x.pieza] && visibles(e).length) x = { ...x, pieza: visibles(e)[0].id, ...normales(visibles(e)[0]) };
-  pintarMedidor();
   pintarCatalogo();
+  pintarMedidor();
   pintarPedido();
+  pintarTablero();
 }
 
 $('medidor').addEventListener('input', (e) => {
   const { eje } = e.target.dataset;
-  if (eje) x[eje] = ajustar(pieza(x.pieza), eje, e.target.value);
+  if (e.target.name === 'pieza') return elegir(e.target.value);
+  if (eje === 'pared') miPared = Number(e.target.value);
+  else if (eje) x[eje] = ajustar(pieza(x.pieza), eje, e.target.value);
   else if (e.target.name === 'madera') x.madera = e.target.value;
   else return;
   $('agregado').textContent = '';
   pintarValores();
 });
-$('pieza').addEventListener('change', (e) => elegir(e.target.value));
+$('ajustar').addEventListener('click', (e) => {
+  x.largo = ajustar(pieza(x.pieza), 'largo', e.currentTarget.dataset.largo);
+  $('agregado').textContent = '';
+  pintarValores();
+  if (e.currentTarget.hidden) $('r-largo').focus({ preventScroll: true });
+});
+$('lista-maderas').addEventListener('click', (e) => {
+  const id = e.target.closest('[data-madera]')?.dataset.madera;
+  if (!id) return;
+  x.madera = id;
+  $('agregado').textContent = '';
+  pintarMedidor();
+});
 $('medidor').addEventListener('submit', (e) => {
   e.preventDefault();
   const estado = leer();
@@ -100,6 +166,14 @@ $('medidor').addEventListener('submit', (e) => {
 $('lista').addEventListener('click', (e) => {
   const id = e.target.closest('[data-pieza]')?.dataset.pieza;
   if (id) elegir(id);
+});
+$('lista-casos').addEventListener('click', (e) => {
+  const c = casos[e.target.closest('[data-caso]')?.dataset.caso];
+  if (!c) return;
+  x = { ...c.x };
+  miPared = c.pared;
+  $('agregado').textContent = '';
+  pintarMedidor();
 });
 $('carrito').addEventListener('click', (e) => {
   const b = e.target.closest('[data-mas]');
@@ -128,6 +202,7 @@ $('datos').addEventListener('submit', (e) => {
   guardar(estado);
   $('mensaje').textContent = mensaje(pedido);
   $('listo').showModal();
+  pintarTablero();
   $('nota').value = '';
   $('agregado').textContent = '';
   pintarPedido();
